@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Snyder Dynamics</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface-2: #161616;
+      --border: rgba(255,255,255,0.08);
+      --text-primary: #f0f0f0;
+      --text-secondary: #888;
+      --text-tertiary: #444;
+      --accent: #c8a96e;
+      --font: 'Inter', system-ui, sans-serif;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font);
+      min-height: 100vh;
+    }
+
+    body { display: flex; flex-direction: column; }
+
+    /* ── HEADER ──────────────────────────────────────────────────── */
+    header {
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav a {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-left: 2rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--text-primary); }
+    nav a.active { color: var(--accent); }
+
+    /* ── HERO ────────────────────────────────────────────────────── */
+    .hero {
+      padding: 7rem 3rem 5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero .subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── SHARED ──────────────────────────────────────────────────── */
+    section {
+      padding: 5rem 3rem;
+      border-bottom: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 3rem;
+    }
+
+    .section-label span {
+      color: var(--accent);
+      margin-right: 1rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    h2 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    /* ── PLACEHOLDER BLOCK ───────────────────────────────────────── */
+    .placeholder-block {
+      border: 1px dashed rgba(200,169,110,0.25);
+      background: rgba(200,169,110,0.04);
+      padding: 2rem 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .placeholder-block .ph-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .placeholder-block p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .placeholder-block ul {
+      list-style: none;
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .placeholder-block ul li {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .placeholder-block ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--text-tertiary);
+    }
+
+    /* ── TWO-COL LAYOUT ──────────────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    .two-col-item {
+      background: var(--surface);
+      padding: 2.5rem;
+    }
+
+    .two-col-item h3 {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── VALUES GRID ─────────────────────────────────────────────── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    .value-item {
+      background: var(--surface);
+      padding: 2rem;
+    }
+
+    .value-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .value-item .placeholder-block {
+      margin-top: 0.75rem;
+      padding: 1rem 1.25rem;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────────── */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    footer p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 800px) {
+      .two-col { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 1.5rem; }
+      section { padding: 3.5rem 1.5rem; }
+      .hero { padding: 4rem 1.5rem 3.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+      nav { display: none; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="../index.html">Snyder<span> Dynamics</span></a>
+    <nav>
+      <a href="fdm.html">Services</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="eyebrow">About</p>
+    <h1>The shop behind<br><em>the work</em></h1>
+    <div class="placeholder-block" style="max-width:600px; margin: 2rem auto 0; text-align:left;">
+      <span class="ph-label">Content needed — one-line summary</span>
+      <p>A single sentence that says who you are and what you stand for. This goes under the hero headline and sets the tone for the whole page. Example: "Snyder Dynamics is a one-person engineering shop in [city] building precision tools and on-demand manufacturing services."</p>
+    </div>
+  </div>
+
+  <!-- THE STORY -->
+  <section>
+    <p class="section-label"><span>01</span>Background</p>
+    <h2>The <em>story</em></h2>
+    <div class="two-col">
+      <div class="two-col-item">
+        <h3>Where this started</h3>
+        <div class="placeholder-block">
+          <span class="ph-label">Content needed — origin</span>
+          <p>2–3 sentences on what prompted you to start Snyder Dynamics. What problem were you trying to solve? What did you keep running into as an engineer that didn't exist yet?</p>
+        </div>
+      </div>
+      <div class="two-col-item">
+        <h3>Where it's going</h3>
+        <div class="placeholder-block">
+          <span class="ph-label">Content needed — vision</span>
+          <p>2–3 sentences on what you're building toward. What does Snyder Dynamics look like in 3 years? What do you want engineers to be able to rely on you for?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PERSON -->
+  <section>
+    <p class="section-label"><span>02</span>The Builder</p>
+    <h2>Who's doing <em>the work</em></h2>
+    <div class="two-col">
+      <div class="two-col-item">
+        <h3>Background</h3>
+        <div class="placeholder-block">
+          <span class="ph-label">Content needed — your engineering background</span>
+          <p>What's your engineering background? Relevant experience, industries, tools you know cold. This is where you establish credibility — not a resume, just the honest version of why you're qualified to do this work.</p>
+          <ul>
+            <li>Degree / field of study (optional)</li>
+            <li>Industries or domains you've worked in</li>
+            <li>Equipment and tools you're proficient with</li>
+            <li>Any projects or work you can point to</li>
+          </ul>
+        </div>
+      </div>
+      <div class="two-col-item">
+        <h3>Photo</h3>
+        <div class="placeholder-block">
+          <span class="ph-label">Content needed — photo</span>
+          <p>A single photo. Doesn't need to be a headshot — could be you at the workbench, at the printer, or in the shop. Something real. Clients buying from a one-person operation want to know who they're dealing with.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES / APPROACH -->
+  <section>
+    <p class="section-label"><span>03</span>How We Work</p>
+    <h2>The <em>standard</em></h2>
+    <div class="values-grid">
+      <div class="value-item">
+        <p class="value-title">Traceability</p>
+        <div class="placeholder-block">
+          <span class="ph-label">Content needed — 1–2 sentences</span>
+          <p>Why does every order ship with a print report? What does that mean to you as the person making it?</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <p class="value-title">Precision</p>
+        <div class="placeholder-block">
+          <span class="ph-label">Content needed — 1–2 sentences</span>
+          <p>What does precision mean in your shop specifically? How do you hold yourself to it?</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <p class="value-title">Communication</p>
+        <div class="placeholder-block">
+          <span class="ph-label">Content needed — 1–2 sentences</span>
+          <p>What's your commitment to clients around responsiveness and transparency? Same-day quotes is one part — what else?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPMENT -->
+  <section>
+    <p class="section-label"><span>04</span>Equipment</p>
+    <h2>What's in <em>the shop</em></h2>
+    <div class="placeholder-block">
+      <span class="ph-label">Content needed — equipment list</span>
+      <p>List the hardware you're running. Clients care about this — it tells them you're serious. Include:</p>
+      <ul>
+        <li>Printer make and model(s)</li>
+        <li>Build volume per machine</li>
+        <li>Any enclosures, dry boxes, or environmental controls</li>
+        <li>Measurement tools (calipers, gauges)</li>
+        <li>Environmental sensor setup (for the print report)</li>
+        <li>Scanning hardware when acquired</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Snyder Dynamics</p>
+    <p>snyderdynamics.com</p>
+  </footer>
+
+</body>
+</html>
